@@ -1,0 +1,131 @@
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model College {
+  id           String     @id @default(auto()) @map("_id") @db.ObjectId
+  slug         String     @unique
+  name         String
+  shortName    String
+  area         String
+  location     String
+  lat          Float
+  lng          Float
+  placeId      String?
+  image        String
+  imageAlt     String
+  imageCredit  String?
+  imageLicense String?
+  imageSource  String?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  properties   Property[]
+
+  @@map("colleges")
+}
+
+model User {
+  id              String          @id @default(auto()) @map("_id") @db.ObjectId
+  name            String
+  email           String          @unique
+  passwordHash    String
+  role            String          @default("student") // "student" | "landlord" | "admin"
+  phone           String?
+  collegeName     String?
+  avatarUrl       String?
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  properties      Property[]
+  reviews         Review[]
+  savedProperties SavedProperty[]
+
+  @@map("users")
+}
+
+model Property {
+  id                String          @id @map("_id")
+  name              String
+  collegeId         String?         @db.ObjectId
+  collegeSlug       String
+  collegeName       String
+  collegeShortName  String
+  area              String
+  address           String
+  lat               Float?
+  lng               Float?
+  placeId           String?
+  type              String          @default("pg") // "pg" | "hostel" | "flat"
+  gender            String          @default("co-living") // "boys" | "girls" | "co-living"
+  genderLabel       String          @default("Co-living")
+  sharing           String?         // "single" | "double" | "triple"
+  roomType          String?
+  rent              Int?
+  deposit           Int?
+  amenities         String          @default("[]") // JSON string of string[]
+  foodIncluded      Boolean?
+  phone             String?
+  image             String?
+  images            String?         // JSON string of string[]
+  isVerifiedListing Boolean         @default(true)
+  googleMapsRating  Float?
+  googleMapsUrl     String?
+  verificationNotes String?
+  distanceKm        Float?
+  distanceNote      String?
+  ownerId           String?         @db.ObjectId
+  status            String          @default("published") // "published" | "pending" | "draft"
+  averageRating     Float?
+  reviewCount       Int             @default(0)
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+
+  college           College?        @relation(fields: [collegeId], references: [id])
+  owner             User?           @relation(fields: [ownerId], references: [id])
+  reviews           Review[]
+  savedBy           SavedProperty[]
+
+  @@map("properties")
+}
+
+model Review {
+  id                String    @id @default(auto()) @map("_id") @db.ObjectId
+  propertyId        String
+  userId            String    @db.ObjectId
+  userName          String
+  userRole          String    @default("student")
+  rating            Float
+  foodRating        Float?
+  cleanlinessRating Float?
+  safetyRating      Float?
+  wifiRating        Float?
+  stayDuration      String?
+  roomType          String?
+  pros              String?
+  cons              String?
+  comment           String
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  property          Property  @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("reviews")
+}
+
+model SavedProperty {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId     String   @db.ObjectId
+  propertyId String
+  createdAt  DateTime @default(now())
+
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  property   Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, propertyId])
+  @@map("saved_properties")
+}
