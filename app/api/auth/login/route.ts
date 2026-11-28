@@ -31,7 +31,7 @@ export async function POST(request: NextRequest) {
           avatarUrl: '/placeholder-user.jpg',
         },
         'landlord@pghelp.in': {
-          id: '65df00000000000000000003',
+          id: '6b083fd613d0dc430e6115f9',
           name: 'Venkatesh Rao',
           email: 'landlord@pghelp.in',
           role: 'landlord',
