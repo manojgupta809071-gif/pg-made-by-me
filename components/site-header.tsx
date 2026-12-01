@@ -1,6 +1,6 @@
 'use client'
 
-import { Heart, LogOut, Menu, Send, User, X } from 'lucide-react'
+import { Heart, LogOut, Menu, Send, Sparkles, User, X } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { useSavedListings } from '@/lib/saved-listings'
@@ -244,6 +244,21 @@ export function SiteHeader({ variant = 'solid' }: { variant?: 'overlay' | 'solid
             )}
           </Link>
 
+          {/* AI Assistant Navigation Trigger */}
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new CustomEvent('open_ai_assistant'))}
+            className={cn(
+              'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold shadow-sm transition-all hover:scale-105',
+              overlay
+                ? 'bg-amber-400/20 text-amber-200 border border-amber-300/40 hover:bg-amber-400/30'
+                : 'bg-primary/10 text-primary border border-primary/20 hover:bg-primary/20',
+            )}
+          >
+            <Sparkles className="size-3.5" />
+            <span>AI Assistant</span>
+          </button>
+
           <button
             type="button"
             onClick={() => openModal('list-property')}
@@ -314,6 +329,17 @@ export function SiteHeader({ variant = 'solid' }: { variant?: 'overlay' | 'solid
               {link.label}
             </Link>
           ))}
+          <button
+            type="button"
+            onClick={() => {
+              setMenuOpen(false)
+              window.dispatchEvent(new CustomEvent('open_ai_assistant'))
+            }}
+            className="flex w-full items-center gap-2 rounded-lg bg-primary/10 px-3 py-2.5 text-left text-sm font-semibold text-primary hover:bg-primary/20"
+          >
+            <Sparkles className="size-4" />
+            <span>Ask AI Assistant</span>
+          </button>
           <Link
             href="/saved"
             onClick={() => setMenuOpen(false)}

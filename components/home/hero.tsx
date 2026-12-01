@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { AIAssistantBanner } from './ai-assistant-banner'
 import { SearchPanel } from './search-panel'
 
 export function Hero({ defaultType }: { defaultType: string }) {
@@ -28,6 +29,9 @@ export function Hero({ defaultType }: { defaultType: string }) {
         <div className="mt-8 md:mt-10">
           <SearchPanel key={defaultType} defaultType={defaultType} />
         </div>
+
+        {/* AI PG Assistant Banner with Quick Questions */}
+        <AIAssistantBanner />
 
         <p className="mt-4 text-xs text-white/60">Photo: a blossom-lined Bangalore street in tabebuia season.</p>
       </div>

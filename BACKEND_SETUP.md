@@ -161,6 +161,7 @@ Open your browser at:
 | `/api/saved` | `POST` | Public | Bookmarks a property |
 | `/api/saved/:id` | `DELETE`| Public | Removes property from bookmarks |
 | `/api/maps/sync` | `POST` | Public / Admin | Syncs Bangalore locations from Google Places API (New) |
+| `/api/ai/chat` | `POST` | Public | AI PG Assistant: natural language search, comparisons & summaries |
 
 ---
 
@@ -175,3 +176,28 @@ Open your browser at:
    - Client Key (`NEXT_PUBLIC_GOOGLE_MAPS_API_KEY`): Restrict to website domain (`http://localhost:3000/*`).
    - Server Key (`GOOGLE_MAPS_SERVER_API_KEY`): For server-side sync in `/api/maps/sync`.
 4. *Graceful offline vector map is automatically displayed if API keys are not provided.*
+
+---
+
+## 8. AI PG Assistant Configuration (Google Gemini & MongoDB Atlas)
+
+The **PG AI Assistant** uses Google Gemini grounded in your real MongoDB Atlas database records (accommodations, rent, sharing, food, amenities, and real student reviews).
+
+### Step 1: Get a Free Gemini API Key
+1. Go to [Google AI Studio](https://aistudio.google.com/app/apikey).
+2. Sign in with your Google Account and click **Create API Key**.
+3. Copy your key.
+
+### Step 2: Configure Environment Variables
+In `.env` (or Vercel / production environment settings):
+```env
+# Google Gemini API Key
+GEMINI_API_KEY="AIzaSy..."
+
+# Model override (defaults to gemini-1.5-flash)
+GEMINI_MODEL="gemini-1.5-flash"
+```
+
+### Step 3: Zero-Config Resilience
+- If `GEMINI_API_KEY` is not yet configured, the system seamlessly falls back to an intelligent database rule-based engine that parses budgets, colleges, room types, food, and comparisons directly from your MongoDB Atlas collections without breaking or throwing errors.
+

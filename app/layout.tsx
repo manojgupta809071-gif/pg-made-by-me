@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Fraunces, Inter } from 'next/font/google'
+import { AIFloatingTrigger } from '@/components/ai/ai-floating-trigger'
 import './globals.css'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
@@ -35,6 +36,7 @@ export default function RootLayout({
     <html lang="en-IN" className={`${inter.variable} ${fraunces.variable}`}>
       <body className="antialiased">
         {children}
+        <AIFloatingTrigger />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
